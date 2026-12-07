@@ -11,7 +11,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\InsideTemperatureModule\InsideTemperatureModule.csproj" />
+    <Folder Include="Modules\InsideTemperatureModule\Endpoints\" />
+    <Folder Include="Modules\InsideTemperatureModule\Models\" />
+    <Folder Include="Modules\InsideTemperatureModule\Services\" />
+    <Folder Include="Modules\InsideTemperatureModule\Repositories\" />
   </ItemGroup>
 
 </Project>
