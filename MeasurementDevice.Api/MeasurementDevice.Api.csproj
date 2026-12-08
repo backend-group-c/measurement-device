@@ -18,8 +18,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Modules\IndoorHuminityModule\Endpoints\" />
-    <Folder Include="Modules\IndoorHuminityModule\Models\" />
     <Folder Include="Modules\IndoorHuminityModule\Services\" />
     <Folder Include="Modules\IndoorHuminityModule\Repositories\" />
   </ItemGroup>
