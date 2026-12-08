@@ -1,11 +1,24 @@
-﻿namespace MeasurementDevice.Api.Modules.InsideTemperatureModule.Models;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace MeasurementDevice.Api.Modules.InsideTemperatureModule.Models;
 
 public class InsideTemperature
 {
+    [Required(ErrorMessage = "DeviceId is Required")]
     public string DeviceId { get; set; } = string.Empty;
-    public string Type { get; set; } = string.Empty;
-    public string Location { get; set; } = string.Empty;
-    public decimal Value { get; set; }
+
+    public string? Type { get; set; }
+
+    public string? Location { get; set; }
+
+    [Required(ErrorMessage = "Value is Required")]
+    [Range(0, double.MaxValue, ErrorMessage = "Temperature value is out of range")]
+    public decimal? Value { get; set; }
+
+    [Required(ErrorMessage = "Unit is Required")]
+    [RegularExpression("^°C$", ErrorMessage = "Unit must be °C")]
     public string Unit { get; set; } = string.Empty;
-    public DateTimeOffset Timestamp { get; set; }
+
+    [Required(ErrorMessage = "Timestamp is Required")]
+    public DateTimeOffset? Timestamp { get; set; }
 }
