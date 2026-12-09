@@ -21,4 +21,4 @@ public class InsideTemperature
 
     [Required(ErrorMessage = "Timestamp is Required")]
     public DateTimeOffset? Timestamp { get; set; }
-}
+} 
