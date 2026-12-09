@@ -1,4 +1,6 @@
 ﻿using MeasurementDevice.Api.Modules.InsideTemperatureModule.Models;
+using MeasurementDevice.Api.Modules.InsideTemperatureModule.Repositories;
+using MeasurementDevice.Api.Modules.InsideTemperatureModule.Services;
 
 namespace MeasurementDevice.Api.Modules.InsideTemperatureModule.Endpoints;
 
@@ -13,8 +15,16 @@ public static class InsideTemperatureEndpoints
         return endpoints;
     }
 
-    private static IResult PostMeasurement(InsideTemperature measurement)
+    private static IResult PostMeasurement(
+        InsideTemperature measurement,
+        InsideTemperatureService service,
+        InsideTemperatureRepository repository)
     {
+        if (!service.IsValid(measurement))
+            return Results.BadRequest();
+
+        repository.Save(measurement);
+
         return Results.Ok();
     }
 }
