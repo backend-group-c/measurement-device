@@ -1,0 +1,61 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outdoor Temperature Dashboard</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <main class="dashboard">
+        <h1>Outdoor Temperature</h1>
+        <p class="subtitle">Live outdoor temperature measurement</p>
+
+        <section class="temperature-card">
+            <div id="temperature">-- °C</div>
+            <p id="timestamp">Waiting for measurement...</p>
+            <p id="status">Connecting to API...</p>
+        </section>
+    </main>
+
+    <script>const apiUrl = "/api/measurements/outside/temperature/latest";
+
+        async function getTemperature() {
+            const temperatureElement = document.getElementById("temperature");
+            const timestampElement = document.getElementById("timestamp");
+            const statusElement = document.getElementById("status");
+
+            try {
+                const response = await fetch(apiUrl);
+
+                if (response.status === 404) {
+                    temperatureElement.textContent = "-- °C";
+                    timestampElement.textContent = "No measurement available yet.";
+                    statusElement.textContent = "Waiting for data...";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error("API request failed");
+                }
+
+                const data = await response.json();
+
+                temperatureElement.textContent =
+                    `${data.temperature} ${data.unit}`;
+
+                timestampElement.textContent =
+                    `Last updated: ${data.timestamp}`;
+
+                statusElement.textContent = "Connected";
+            } catch (error) {
+                statusElement.textContent =
+                    "Unable to connect to the API.";
+            }
+        }
+
+        getTemperature();
+        setInterval(getTemperature, 5000);</script>
+</body>
+</html>
