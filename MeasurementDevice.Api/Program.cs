@@ -14,6 +14,8 @@ var app = builder.Build();
 app.MapOpenApi();
 
 app.UseHttpsRedirection();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 // Register the outdoor temperature endpoints
 app.MapOutsideTemperatureEndpoints();
