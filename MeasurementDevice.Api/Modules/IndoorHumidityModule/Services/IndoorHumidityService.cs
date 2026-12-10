@@ -1,6 +1,6 @@
-﻿using MeasurementDevice.Api.Modules.IndoorHuminityModule.Models;
+﻿using MeasurementDevice.Api.Modules.IndoorHumidityModule.Models;
 
-namespace MeasurementDevice.Api.Modules.IndoorHuminityModule.Services
+namespace MeasurementDevice.Api.Modules.IndoorHumidityModule.Services
 {
     public class IndoorHumidityService
     {

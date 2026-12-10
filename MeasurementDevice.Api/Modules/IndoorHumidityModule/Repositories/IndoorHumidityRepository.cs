@@ -1,6 +1,6 @@
-﻿using MeasurementDevice.Api.Modules.IndoorHuminityModule.Models;
+﻿using MeasurementDevice.Api.Modules.IndoorHumidityModule.Models;
 
-namespace MeasurementDevice.Api.Modules.IndoorHuminityModule.Repositories;
+namespace MeasurementDevice.Api.Modules.IndoorHumidityModule.Repositories;
 
 public class IndoorHumidityRepository
 {
