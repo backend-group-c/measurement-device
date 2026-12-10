@@ -6,11 +6,11 @@ namespace MeasurementDevice.Api.Modules.InsideTemperatureModule.Endpoints;
 
 public static class InsideTemperatureEndpoints
 {
-    public static IEndpointRouteBuilder MapInsideTemperatureEndpoints(this IEndpointRouteBuilder endpoints)
+    public static IEndpointRouteBuilder MapInsideTemperatureEndpoints(
+        this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/measurements/inside/temperature");
-
-        group.MapPost("", PostMeasurement);
+        endpoints.MapPost("/api/measurements/inside/temperature", PostMeasurement);
+        endpoints.MapGet("/api/measurements/inside/temperature", GetLatestMeasurement);
 
         return endpoints;
     }
@@ -26,5 +26,14 @@ public static class InsideTemperatureEndpoints
         repository.Save(measurement);
 
         return Results.Ok();
+    }
+
+    private static IResult GetLatestMeasurement(
+        InsideTemperatureRepository repository)
+    {
+        if (!repository.TryGetLatest(out var measurement))
+            return Results.NotFound();
+
+        return Results.Ok(measurement);
     }
 }

@@ -4,15 +4,27 @@ namespace MeasurementDevice.Api.Modules.InsideTemperatureModule.Repositories;
 
 public class InsideTemperatureRepository
 {
-    private InsideTemperature? latestMeasurement;
+    private readonly List<InsideTemperature> measurements = new();
 
     public void Save(InsideTemperature measurement)
     {
-        latestMeasurement = measurement;
+        measurements.Add(measurement);
     }
 
-    public InsideTemperature? GetLatest()
+    public IReadOnlyList<InsideTemperature> GetAll()
     {
-        return latestMeasurement;
+        return measurements.AsReadOnly();
+    }
+
+    public bool TryGetLatest(out InsideTemperature measurement)
+    {
+        if (measurements.Count == 0)
+        {
+            measurement = null!;
+            return false;
+        }
+
+        measurement = measurements.Last();
+        return true;
     }
 }
