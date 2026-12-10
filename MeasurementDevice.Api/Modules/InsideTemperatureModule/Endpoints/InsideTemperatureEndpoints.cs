@@ -15,10 +15,12 @@ public static class InsideTemperatureEndpoints
         return endpoints;
     }
 
-    private static IResult PostMeasurement(
-        InsideTemperature measurement,
-        InsideTemperatureService service,
-        InsideTemperatureRepository repository)
+    private static IResult PostMeasurement
+    (
+        InsideTemperature measurement, 
+        InsideTemperatureService service, 
+        InsideTemperatureRepository repository
+    )
     {
         if (!service.IsValid(measurement))
             return Results.BadRequest();

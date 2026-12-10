@@ -13,8 +13,14 @@ public class InsideTemperatureRepository
 
     public IReadOnlyList<InsideTemperature> GetAll()
     {
-        return measurements.AsReadOnly();
+        return measurements;
     }
+
+    public InsideTemperature? GetLatest()
+    {
+        return measurements.OrderByDescending(x => x.Timestamp).FirstOrDefault();
+    }
+
 
     public bool TryGetLatest(out InsideTemperature measurement)
     {
