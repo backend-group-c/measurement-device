@@ -4,25 +4,26 @@ namespace MeasurementDevice.Api.Modules.IndoorHumidityModule.Services
 {
     public class IndoorHumidityService
     {
-        public bool IsValid(IndoorHumidity measurment)
+        public bool IsValid(IndoorHumidity measurement)
         {
-            if (measurment == null)
+            if (measurement == null)
                 return false;
 
-            if (string.IsNullOrWhiteSpace(Measurement.DeviceId))
+            if (string.IsNullOrWhiteSpace(measurement.DeviceID))
                 return false;
 
-            if (Measurement.Type != "humidity")
+            if (measurement.Type != "humidity")
                 return false;
 
-            if (measurment.Value.HasValue 
-                measurement.Value.Value < 0)
+            if (measurement.Value < 0 || measurement.Value > 100)
+
+
                 return false;
 
-            if (Measurement.Unit != "%")
+            if (measurement.Unit != "%")
                 return false;
 
-            if (measurement.Timestamp.HasValue)
+            if (measurement.Timestamp == default)
                 return false;
 
             return true;
