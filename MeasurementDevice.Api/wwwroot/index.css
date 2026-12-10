@@ -1,5 +1,4 @@
-﻿
-body {
+﻿body {
     font-family: Arial, sans-serif;
     background: #f2f5f8;
     margin: 0;
@@ -16,6 +15,10 @@ h1 {
     color: #263445;
 }
 
+h2 {
+    color: #263445;
+}
+
 .subtitle {
     color: #667085;
 }
@@ -28,18 +31,27 @@ h1 {
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 }
 
-#temperature {
+/* Inside and Outside Temperature */
+
+#insideTemperature,
+#outsideTemperature {
     font-size: 64px;
     font-weight: bold;
     color: #2476b9;
 }
 
-#timestamp {
+/* Inside and Outside Timestamp */
+
+#insideTimestamp,
+#outsideTimestamp {
     color: #667085;
     margin-top: 20px;
 }
 
-#status {
+/* Inside and Outside Status */
+
+#insideStatus,
+#outsideStatus {
     color: #16834a;
     font-weight: bold;
 }
