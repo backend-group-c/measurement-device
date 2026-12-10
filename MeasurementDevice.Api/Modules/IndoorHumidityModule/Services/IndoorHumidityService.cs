@@ -54,3 +54,4 @@ namespace MeasurementDevice.Api.Modules.IndoorHumidityModule.Services
             return repository.GetAllMeasurements();
         }
     }
+}
