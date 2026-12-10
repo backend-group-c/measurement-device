@@ -4,59 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Outdoor Temperature Dashboard</title>
+    <title>Temperature Dashboard</title>
     <link rel="stylesheet" href="index.css">
 </head>
+
 <body>
     <main class="dashboard">
-        <h1>Outdoor Temperature</h1>
-        <p class="subtitle">Live outdoor temperature measurement</p>
 
+        <h1>Temperature Dashboard</h1>
+        <p class="subtitle">Live temperature measurements</p>
+
+        <!-- Inside Temperature -->
         <section class="temperature-card">
-            <div id="temperature">-- °C</div>
-            <p id="timestamp">Waiting for measurement...</p>
-            <p id="status">Connecting to API...</p>
+            <h2>Inside Temperature</h2>
+            <div id="insideTemperature">-- °C</div>
+            <p id="insideTimestamp">Waiting for measurement...</p>
+            <p id="insideStatus">Connecting to API...</p>
         </section>
+
+        <!-- Outside Temperature -->
+        <section class="temperature-card">
+            <h2>Outside Temperature</h2>
+            <div id="outsideTemperature">-- °C</div>
+            <p id="outsideTimestamp">Waiting for measurement...</p>
+            <p id="outsideStatus">Connecting to API...</p>
+        </section>
+
     </main>
 
     <script>
-    const apiUrl = "/api/measurements/outside/temperature/latest";
 
-        async function getTemperature() {
-            const temperatureElement = document.getElementById("temperature");
-            const timestampElement = document.getElementById("timestamp");
-            const statusElement = document.getElementById("status");
+                const insideApiUrl = "/api/measurements/inside/temperature";
+                const outsideApiUrl = "/api/measurements/outside/temperature/latest";
 
-            try {
-                const response = await fetch(apiUrl);
+                async function getTemperature(apiUrl, prefix, valueProperty) {
 
-                if (response.status === 404) {
-                    temperatureElement.textContent = "-- °C";
-                    timestampElement.textContent = "No measurement available yet.";
-                    statusElement.textContent = "Waiting for data...";
-                    return;
+                    const temperatureElement =
+                        document.getElementById(prefix + "Temperature");
+
+                    const timestampElement =
+                        document.getElementById(prefix + "Timestamp");
+
+                    const statusElement =
+                        document.getElementById(prefix + "Status");
+
+                    try {
+                        const response = await fetch(apiUrl);
+
+                        if (response.status === 404) {
+                            temperatureElement.textContent = "-- °C";
+                            timestampElement.textContent = "No measurement available yet.";
+                            statusElement.textContent = "Waiting for data...";
+                            return;
+                        }
+
+                        if (!response.ok) {
+                            throw new Error("API request failed");
+                        }
+
+                        const data = await response.json();
+
+                        temperatureElement.textContent =
+                            `${data[valueProperty]} ${data.unit}`;
+
+                        timestampElement.textContent =
+                            `Last updated: ${data.timestamp}`;
+
+                        statusElement.textContent = "Connected";
+
+                    } catch (error) {
+                        statusElement.textContent =
+                            "Unable to connect to the API.";
+                    }
                 }
 
-                if (!response.ok) {
-                    throw new Error("API request failed");
+                function updateTemperatures() {
+                    getTemperature(insideApiUrl, "inside", "value");
+                    getTemperature(outsideApiUrl, "outside", "temperature");
                 }
 
-                const data = await response.json();
+                updateTemperatures();
+                setInterval(updateTemperatures, 5000);
 
-                temperatureElement.textContent =
-                    `${data.temperature} ${data.unit}`;
-
-                timestampElement.textContent =
-                    `Last updated: ${data.timestamp}`;
-
-                statusElement.textContent = "Connected";
-            } catch (error) {
-                statusElement.textContent =
-                    "Unable to connect to the API.";
-            }
-        }
-
-        getTemperature();
-        setInterval(getTemperature, 5000);</script>
+    </script>
 </body>
 </html>
