@@ -53,6 +53,7 @@ Git
 Git Hub
 
 ## Project Structure
+```text
 MeasurementDevice/
 ├── MeasurementDevice.Api/
 │   ├── Modules/
@@ -79,6 +80,7 @@ MeasurementDevice/
 ├── .gitignore
 ├── README.md
 └── measurement-device.slnx
+```
 
 ## Measurement Modules
 
