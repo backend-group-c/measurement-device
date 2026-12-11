@@ -53,7 +53,6 @@ Git
 Git Hub
 
 ## Project Structure
-
 MeasurementDevice/
 ├── MeasurementDevice.Api/
 │   ├── Modules/
