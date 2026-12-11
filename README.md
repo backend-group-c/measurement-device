@@ -19,6 +19,7 @@ The system follows a centralized architecture where sensor data is received thro
 The API handles three measurement modules: Outdoor Temperature, Indoor Temperature and Indoor Humidity. The dashboard displays the measurements received from these modules.
 
 
+```text
 Data Sources
      |
      v
@@ -38,6 +39,7 @@ Data Sources
      |
      v
  Dashboard
+```
 
 
 ## Technologies Used
