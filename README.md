@@ -124,10 +124,6 @@ The dashboard is intended to:
 - Refresh measurement data automatically.
 - Provide feedback when measurements are unavailable or the API cannot be reached.
 
-## API Endpoints
-
-*To be completed.*
-
 ## How to Run the Project
 Follow the steps below to start the ASP.NET application, launch the three climate measurement services, and view the results in the browser.
 
@@ -187,7 +183,7 @@ Important: Start the ASP.NET application before launching the three relay proces
 
 ## Testing
 
-
+Testing was completed for all modules in accordance with the validation rules provided in the Student Portal.
 
 ## Contributors
 This project was developed collaboratively, with team members responsible for individual measurement modules and their integration into the shared application.
