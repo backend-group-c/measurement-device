@@ -18,6 +18,7 @@ The system follows a centralized architecture where sensor data is received thro
 
 The API handles three measurement modules: Outdoor Temperature, Indoor Temperature and Indoor Humidity. The dashboard displays the measurements received from these modules.
 
+
 Data Sources
      |
      v
@@ -29,14 +30,15 @@ Data Sources
      v
  ASP.NET Core REST API
      |
-     ├── Outdoor Temperature Module
+     +-- Outdoor Temperature Module
      |
-     ├── Indoor Temperature Module
+     +-- Indoor Temperature Module
      |
-     └── Indoor Humidity Module
+     +-- Indoor Humidity Module
      |
      v
  Dashboard
+
 
 ## Technologies Used
 C#
@@ -51,6 +53,7 @@ Git
 Git Hub
 
 ## Project Structure
+
 
 MeasurementDevice/
 │
@@ -132,12 +135,65 @@ The dashboard is intended to:
 *To be completed.*
 
 ## How to Run the Project
+Follow the steps below to start the ASP.NET application, launch the three climate measurement services, and view the results in the browser.
 
-*To be completed.*
+Step 1: Start the ASP.NET Application
+
+Open the ASP.NET project in Visual Studio.
+
+Start the application by clicking Run (▶) or pressing F5.
+
+Wait until the application has started successfully and is listening at:
+
+https://localhost:7060
+
+Step 2: Start the Climate Relay Processes
+
+Open three separate terminals (PowerShell or Command Prompt).
+
+Make sure each terminal is opened in the directory containing ClimateRelay.exe.
+
+Run one command in each terminal:
+
+Terminal 1 – Outside Temperature
+
+.\ClimateRelay.exe -type outside-temp -url "https://localhost:7060/api/measurements/outside/temperature"
+
+Terminal 2 – Inside Temperature
+
+.\ClimateRelay.exe -type inside-temp -url "https://localhost:7060/api/measurements/inside/temperature"
+
+Terminal 3 – Indoor Humidity
+
+.\ClimateRelay.exe -type inside-humidity -url "https://localhost:7060/api/indoor-humidity"
+
+Keep all three terminals running while the application is collecting and displaying measurements.
+
+Step 3: Open the Dashboard
+
+Open your web browser.
+
+Navigate to:
+
+https://localhost:7060/
+
+The climate monitoring dashboard should display the following three measurements:
+
+Outside Temperature
+
+Inside Temperature
+
+Indoor Humidity
+
+Expected Result
+
+All three measurements should be displayed on the dashboard and updated as new data is received from the Climate Relay processes.
+
+Important: Start the ASP.NET application before launching the three relay processes. Keep the application and all three terminals running to ensure continuous data collection.
 
 ## Testing
 
-*To be completed.*
+
 
 ## Contributors
 This project was developed collaboratively, with team members responsible for individual measurement modules and their integration into the shared application.
