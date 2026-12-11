@@ -4,15 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Temperature Dashboard</title>
+    <title>Temperature and Humidity Dashboard</title>
     <link rel="stylesheet" href="index.css">
 </head>
 
 <body>
     <main class="dashboard">
 
-        <h1>Temperature Dashboard</h1>
-        <p class="subtitle">Live temperature measurements</p>
+        <h1>Temperature and Humidity Dashboard</h1>
+        <p class="subtitle">Live temperature and humidity measurements</p>
 
         <!-- Inside Temperature -->
         <section class="temperature-card">
@@ -30,12 +30,21 @@
             <p id="outsideStatus">Connecting to API...</p>
         </section>
 
+        <!-- Indoor Humidity -->
+        <section class="temperature-card">
+            <h2>Indoor Humidity</h2>
+            <div id="indoorHumidity">-- %</div>
+            <p id="indoorHumidityTimestamp">Waiting for measurement...</p>
+            <p id="indoorHumidityStatus">Connecting to API...</p>
+        </section>
+
     </main>
 
     <script>
 
                 const insideApiUrl = "/api/measurements/inside/temperature";
                 const outsideApiUrl = "/api/measurements/outside/temperature/latest";
+                const indoorHumidityApiUrl = "/api/measurements/inside/humidity";
 
                 async function getTemperature(apiUrl, prefix, valueProperty) {
 
@@ -52,7 +61,7 @@
                         const response = await fetch(apiUrl);
 
                         if (response.status === 404) {
-                            temperatureElement.textContent = "-- °C";
+                            temperatureElement.textContent = "--";
                             timestampElement.textContent = "No measurement available yet.";
                             statusElement.textContent = "Waiting for data...";
                             return;
@@ -68,7 +77,48 @@
                             `${data[valueProperty]} ${data.unit}`;
 
                         timestampElement.textContent =
-                            `Last updated: ${data.timestamp}`;
+                            `Last updated: ${data.timestamp.slice(0, 19).replace("T", " ")}`;
+
+                        statusElement.textContent = "Connected";
+
+                    } catch (error) {
+                        statusElement.textContent =
+                            "Unable to connect to the API.";
+                    }
+                }
+
+                async function getIndoorHumidity() {
+
+                    const humidityElement =
+                        document.getElementById("indoorHumidity");
+
+                    const timestampElement =
+                        document.getElementById("indoorHumidityTimestamp");
+
+                    const statusElement =
+                        document.getElementById("indoorHumidityStatus");
+
+                    try {
+                        const response = await fetch(indoorHumidityApiUrl);
+
+                        if (response.status === 404) {
+                            humidityElement.textContent = "-- %";
+                            timestampElement.textContent = "No measurement available yet.";
+                            statusElement.textContent = "Waiting for data...";
+                            return;
+                        }
+
+                        if (!response.ok) {
+                            throw new Error("API request failed");
+                        }
+
+                        const data = await response.json();
+
+                        humidityElement.textContent =
+                            `${data.value} ${data.unit}`;
+
+                        timestampElement.textContent =
+                            `Last updated: ${data.timestamp.slice(0, 19).replace("T", " ")}`;
 
                         statusElement.textContent = "Connected";
 
@@ -81,6 +131,7 @@
                 function updateTemperatures() {
                     getTemperature(insideApiUrl, "inside", "value");
                     getTemperature(outsideApiUrl, "outside", "temperature");
+                    getIndoorHumidity();
                 }
 
                 updateTemperatures();
