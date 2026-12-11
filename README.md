@@ -54,38 +54,29 @@ Git Hub
 
 ## Project Structure
 
-
 MeasurementDevice/
-│
 ├── MeasurementDevice.Api/
-│   │
 │   ├── Modules/
-│   │   │
 │   │   ├── OutsideTemperatureModule/
 │   │   │   ├── Models/
 │   │   │   ├── Services/
 │   │   │   ├── Repositories/
 │   │   │   └── Endpoints/
-│   │   │
 │   │   ├── InsideTemperatureModule/
 │   │   │   ├── Models/
 │   │   │   ├── Services/
 │   │   │   ├── Repositories/
 │   │   │   └── Endpoints/
-│   │   │
 │   │   └── IndoorHumidityModule/
 │   │       ├── Models/
 │   │       ├── Services/
 │   │       ├── Repositories/
 │   │       └── Endpoints/
-│   │
 │   ├── wwwroot/
 │   │   ├── index.html
 │   │   └── index.css
-│   │
 │   ├── Program.cs
 │   └── appsettings.json
-│
 ├── .gitignore
 ├── README.md
 └── measurement-device.slnx
