@@ -15,29 +15,81 @@ Syftet med testningen var att kontrollera att API:et
 accepterar giltiga temperaturmätningar och nekar
 ogiltiga temperaturmätningar enligt kraven.
 
-## Testresultat
+## IT-01 – Giltig temperatur
 
-| Test-ID | IT-01 | IT-02 |
-| --- | --- | --- |
-| Testfall | Giltig temperatur | Ogiltig temperatur |
-| Testteknik | Positiv testning | Negativ testning |
-| Metod | POST | POST |
-| Testdata | 22,5 °C | -5 °C |
-| Förväntat resultat | 200 OK | 400 Bad Request |
-| Faktiskt resultat | 200 OK | 400 Bad Request |
-| Status | PASS | PASS |
+**Testteknik:** Positiv testning
+
+### Förutsättningar
+
+- API:et är startat.
+- Postman är öppet.
+
+### Teststeg
+
+1. Skapa ett POST-anrop i Postman.
+2. Ange endpoint:
+   `/api/measurements/inside/temperature`
+3. Välj Body.
+4. Välj raw och JSON.
+5. Ange giltiga uppgifter för mätningen.
+6. Ange value till 22.5.
+7. Ange unit till °C.
+8. Klicka på Send.
+9. Kontrollera statuskoden i svaret.
+
+### Testresultat
+
+| Information | Resultat |
+| --- | --- |
+| Testdata | 22,5 °C |
+| Förväntat resultat | 200 OK |
+| Faktiskt resultat | 200 OK |
+| Status | PASS |
+
+## IT-02 – Ogiltig temperatur
+
+**Testteknik:** Negativ testning
+
+### Förutsättningar
+
+- API:et är startat.
+- Postman är öppet.
+
+### Teststeg
+
+1. Skapa ett POST-anrop i Postman.
+2. Ange endpoint:
+   `/api/measurements/inside/temperature`
+3. Välj Body.
+4. Välj raw och JSON.
+5. Ange giltiga uppgifter för mätningen.
+6. Ändra value till -5.
+7. Behåll övriga uppgifter oförändrade.
+8. Klicka på Send.
+9. Kontrollera statuskoden i svaret.
+
+### Testresultat
+
+| Information | Resultat |
+| --- | --- |
+| Testdata | -5 °C |
+| Förväntat resultat | 400 Bad Request |
+| Faktiskt resultat | 400 Bad Request |
+| Status | PASS |
 
 ## Sammanfattning
 
-- Antal dokumenterade testfall: 2
-- Godkända: 2
-- Underkända: 0
+| Resultat | Antal |
+| --- | --- |
+| Dokumenterade testfall | 2 |
+| Godkända | 2 |
+| Underkända | 0 |
 
 ## Slutsats
 
-Båda testfallen blev godkända. API:et accepterade den
-giltiga temperaturmätningen och nekade den ogiltiga
-temperaturmätningen.
+Båda testfallen blev godkända. API:et accepterade
+den giltiga temperaturmätningen och nekade den
+ogiltiga temperaturmätningen.
 
 De faktiska resultaten stämde överens med de
 förväntade resultaten.
